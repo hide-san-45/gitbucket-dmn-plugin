@@ -1,26 +1,38 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:feel="https://www.omg.org/spec/DMN/20240513/FEEL/" xmlns:kie="https://kie.org/dmn/extensions/1.0" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definitions_complex_order" name="Complex order fulfillment" namespace="https://example.com/dmn/complex-order">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="definitions_complex_order" name="Complex order fulfillment" namespace="https://example.com/dmn/complex-order">
   <decision id="decision_complex_order" name="Determine order fulfillment">
     <decisionTable id="table_complex_order" hitPolicy="FIRST">
       <input id="input_customer_segment" label="Customer segment">
         <inputExpression id="expression_customer_segment" typeRef="string">
           <text>customerSegment</text>
         </inputExpression>
+        <inputValues>
+          <text>"Retail", "SMB", "Enterprise"</text>
+        </inputValues>
       </input>
       <input id="input_region" label="Sales region">
         <inputExpression id="expression_region" typeRef="string">
           <text>salesRegion</text>
         </inputExpression>
+        <inputValues>
+          <text>"APAC", "EMEA", "Americas"</text>
+        </inputValues>
       </input>
       <input id="input_channel" label="Order channel">
         <inputExpression id="expression_channel" typeRef="string">
           <text>orderChannel</text>
         </inputExpression>
+        <inputValues>
+          <text>"Mobile", "Online", "Store", "Partner", "Direct"</text>
+        </inputValues>
       </input>
       <input id="input_product_tier" label="Product tier">
         <inputExpression id="expression_product_tier" typeRef="string">
           <text>productTier</text>
         </inputExpression>
+        <inputValues>
+          <text>"Basic", "Standard", "Professional", "Premium", "Enterprise"</text>
+        </inputValues>
       </input>
       <input id="input_order_amount" label="Order amount">
         <inputExpression id="expression_order_amount" typeRef="number">
@@ -36,6 +48,9 @@
         <inputExpression id="expression_credit_history" typeRef="string">
           <text>creditHistory</text>
         </inputExpression>
+        <inputValues>
+          <text>"Good", "Delinquent", "Fraud alert"</text>
+        </inputValues>
       </input>
       <input id="input_loyalty_years" label="Loyalty (years)">
         <inputExpression id="expression_loyalty_years" typeRef="number">
@@ -56,11 +71,17 @@
         <inputExpression id="expression_payment_method" typeRef="string">
           <text>paymentMethod</text>
         </inputExpression>
+        <inputValues>
+          <text>"Card", "Invoice", "Wallet"</text>
+        </inputValues>
       </input>
       <input id="input_shipping_priority" label="Shipping priority">
         <inputExpression id="expression_shipping_priority" typeRef="string">
           <text>shippingPriority</text>
         </inputExpression>
+        <inputValues>
+          <text>"Economy", "Standard", "Express", "Urgent"</text>
+        </inputValues>
       </input>
       <output id="output_discount" name="Discount (%)" typeRef="number" />
       <output id="output_fulfillment" name="Fulfillment" typeRef="string" />
@@ -817,18 +838,758 @@
           <text>1</text>
         </outputEntry>
       </rule>
+      <rule id="rule_17">
+        <inputEntry id="rule_17_customer">
+          <text>"Retail"</text>
+        </inputEntry>
+        <inputEntry id="rule_17_region">
+          <text>"Americas"</text>
+        </inputEntry>
+        <inputEntry id="rule_17_channel">
+          <text>"Store"</text>
+        </inputEntry>
+        <inputEntry id="rule_17_tier">
+          <text>"Professional"</text>
+        </inputEntry>
+        <inputEntry id="rule_17_amount">
+          <text>[100..250)</text>
+        </inputEntry>
+        <inputEntry id="rule_17_risk">
+          <text>&lt; 30</text>
+        </inputEntry>
+        <inputEntry id="rule_17_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_17_loyalty">
+          <text>&gt;= 2</text>
+        </inputEntry>
+        <inputEntry id="rule_17_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_17_campaign">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_17_payment">
+          <text>"Card"</text>
+        </inputEntry>
+        <inputEntry id="rule_17_shipping">
+          <text>"Standard"</text>
+        </inputEntry>
+        <outputEntry id="rule_17_discount">
+          <text>7</text>
+        </outputEntry>
+        <outputEntry id="rule_17_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_17_days">
+          <text>3</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_18">
+        <inputEntry id="rule_18_customer">
+          <text>"SMB"</text>
+        </inputEntry>
+        <inputEntry id="rule_18_region">
+          <text>"APAC"</text>
+        </inputEntry>
+        <inputEntry id="rule_18_channel">
+          <text>"Online"</text>
+        </inputEntry>
+        <inputEntry id="rule_18_tier">
+          <text>"Basic"</text>
+        </inputEntry>
+        <inputEntry id="rule_18_amount">
+          <text>[50..100)</text>
+        </inputEntry>
+        <inputEntry id="rule_18_risk">
+          <text>&lt; 40</text>
+        </inputEntry>
+        <inputEntry id="rule_18_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_18_loyalty">
+          <text>&gt;= 1</text>
+        </inputEntry>
+        <inputEntry id="rule_18_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_18_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_18_payment">
+          <text>"Wallet"</text>
+        </inputEntry>
+        <inputEntry id="rule_18_shipping">
+          <text>"Express"</text>
+        </inputEntry>
+        <outputEntry id="rule_18_discount">
+          <text>6</text>
+        </outputEntry>
+        <outputEntry id="rule_18_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_18_days">
+          <text>2</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_19">
+        <inputEntry id="rule_19_customer">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_19_region">
+          <text>"EMEA"</text>
+        </inputEntry>
+        <inputEntry id="rule_19_channel">
+          <text>"Direct"</text>
+        </inputEntry>
+        <inputEntry id="rule_19_tier">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_19_amount">
+          <text>&gt;= 500</text>
+        </inputEntry>
+        <inputEntry id="rule_19_risk">
+          <text>&lt; 30</text>
+        </inputEntry>
+        <inputEntry id="rule_19_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_19_loyalty">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_19_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_19_campaign">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_19_payment">
+          <text>"Invoice"</text>
+        </inputEntry>
+        <inputEntry id="rule_19_shipping">
+          <text>"Urgent"</text>
+        </inputEntry>
+        <outputEntry id="rule_19_discount">
+          <text>12</text>
+        </outputEntry>
+        <outputEntry id="rule_19_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_19_days">
+          <text>1</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_20">
+        <inputEntry id="rule_20_customer">
+          <text>"SMB"</text>
+        </inputEntry>
+        <inputEntry id="rule_20_region">
+          <text>"Americas"</text>
+        </inputEntry>
+        <inputEntry id="rule_20_channel">
+          <text>"Mobile"</text>
+        </inputEntry>
+        <inputEntry id="rule_20_tier">
+          <text>"Standard"</text>
+        </inputEntry>
+        <inputEntry id="rule_20_amount">
+          <text>[250..500)</text>
+        </inputEntry>
+        <inputEntry id="rule_20_risk">
+          <text>&lt; 50</text>
+        </inputEntry>
+        <inputEntry id="rule_20_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_20_loyalty">
+          <text>&gt;= 3</text>
+        </inputEntry>
+        <inputEntry id="rule_20_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_20_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_20_payment">
+          <text>"Card"</text>
+        </inputEntry>
+        <inputEntry id="rule_20_shipping">
+          <text>"Express"</text>
+        </inputEntry>
+        <outputEntry id="rule_20_discount">
+          <text>9</text>
+        </outputEntry>
+        <outputEntry id="rule_20_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_20_days">
+          <text>2</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_21">
+        <inputEntry id="rule_21_customer">
+          <text>"Retail"</text>
+        </inputEntry>
+        <inputEntry id="rule_21_region">
+          <text>"EMEA"</text>
+        </inputEntry>
+        <inputEntry id="rule_21_channel">
+          <text>"Partner"</text>
+        </inputEntry>
+        <inputEntry id="rule_21_tier">
+          <text>"Premium"</text>
+        </inputEntry>
+        <inputEntry id="rule_21_amount">
+          <text>[250..500)</text>
+        </inputEntry>
+        <inputEntry id="rule_21_risk">
+          <text>&lt; 40</text>
+        </inputEntry>
+        <inputEntry id="rule_21_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_21_loyalty">
+          <text>&gt;= 5</text>
+        </inputEntry>
+        <inputEntry id="rule_21_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_21_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_21_payment">
+          <text>"Wallet"</text>
+        </inputEntry>
+        <inputEntry id="rule_21_shipping">
+          <text>"Urgent"</text>
+        </inputEntry>
+        <outputEntry id="rule_21_discount">
+          <text>14</text>
+        </outputEntry>
+        <outputEntry id="rule_21_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_21_days">
+          <text>1</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_22">
+        <inputEntry id="rule_22_customer">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_22_region">
+          <text>"Americas"</text>
+        </inputEntry>
+        <inputEntry id="rule_22_channel">
+          <text>"Online"</text>
+        </inputEntry>
+        <inputEntry id="rule_22_tier">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_22_amount">
+          <text>&gt;= 500</text>
+        </inputEntry>
+        <inputEntry id="rule_22_risk">
+          <text>[50..75]</text>
+        </inputEntry>
+        <inputEntry id="rule_22_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_22_loyalty">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_22_stock">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_22_campaign">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_22_payment">
+          <text>"Invoice"</text>
+        </inputEntry>
+        <inputEntry id="rule_22_shipping">
+          <text>"Standard"</text>
+        </inputEntry>
+        <outputEntry id="rule_22_discount">
+          <text>4</text>
+        </outputEntry>
+        <outputEntry id="rule_22_fulfillment">
+          <text>"Manual review"</text>
+        </outputEntry>
+        <outputEntry id="rule_22_days">
+          <text>4</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_23">
+        <inputEntry id="rule_23_customer">
+          <text>"SMB"</text>
+        </inputEntry>
+        <inputEntry id="rule_23_region">
+          <text>"EMEA"</text>
+        </inputEntry>
+        <inputEntry id="rule_23_channel">
+          <text>"Store"</text>
+        </inputEntry>
+        <inputEntry id="rule_23_tier">
+          <text>"Basic"</text>
+        </inputEntry>
+        <inputEntry id="rule_23_amount">
+          <text>[50..100)</text>
+        </inputEntry>
+        <inputEntry id="rule_23_risk">
+          <text>&lt; 30</text>
+        </inputEntry>
+        <inputEntry id="rule_23_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_23_loyalty">
+          <text>&gt;= 1</text>
+        </inputEntry>
+        <inputEntry id="rule_23_stock">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_23_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_23_payment">
+          <text>"Card"</text>
+        </inputEntry>
+        <inputEntry id="rule_23_shipping">
+          <text>"Economy"</text>
+        </inputEntry>
+        <outputEntry id="rule_23_discount">
+          <text>3</text>
+        </outputEntry>
+        <outputEntry id="rule_23_fulfillment">
+          <text>"Backorder"</text>
+        </outputEntry>
+        <outputEntry id="rule_23_days">
+          <text>6</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_24">
+        <inputEntry id="rule_24_customer">
+          <text>"Retail"</text>
+        </inputEntry>
+        <inputEntry id="rule_24_region">
+          <text>"APAC"</text>
+        </inputEntry>
+        <inputEntry id="rule_24_channel">
+          <text>"Mobile"</text>
+        </inputEntry>
+        <inputEntry id="rule_24_tier">
+          <text>"Standard"</text>
+        </inputEntry>
+        <inputEntry id="rule_24_amount">
+          <text>&gt;= 500</text>
+        </inputEntry>
+        <inputEntry id="rule_24_risk">
+          <text>&lt; 50</text>
+        </inputEntry>
+        <inputEntry id="rule_24_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_24_loyalty">
+          <text>&gt;= 3</text>
+        </inputEntry>
+        <inputEntry id="rule_24_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_24_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_24_payment">
+          <text>"Card"</text>
+        </inputEntry>
+        <inputEntry id="rule_24_shipping">
+          <text>"Urgent"</text>
+        </inputEntry>
+        <outputEntry id="rule_24_discount">
+          <text>11</text>
+        </outputEntry>
+        <outputEntry id="rule_24_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_24_days">
+          <text>1</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_25">
+        <inputEntry id="rule_25_customer">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_25_region">
+          <text>"APAC"</text>
+        </inputEntry>
+        <inputEntry id="rule_25_channel">
+          <text>"Partner"</text>
+        </inputEntry>
+        <inputEntry id="rule_25_tier">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_25_amount">
+          <text>&gt;= 500</text>
+        </inputEntry>
+        <inputEntry id="rule_25_risk">
+          <text>&lt; 25</text>
+        </inputEntry>
+        <inputEntry id="rule_25_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_25_loyalty">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_25_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_25_campaign">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_25_payment">
+          <text>"Invoice"</text>
+        </inputEntry>
+        <inputEntry id="rule_25_shipping">
+          <text>"Express"</text>
+        </inputEntry>
+        <outputEntry id="rule_25_discount">
+          <text>13</text>
+        </outputEntry>
+        <outputEntry id="rule_25_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_25_days">
+          <text>1</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_26">
+        <inputEntry id="rule_26_customer">
+          <text>"SMB"</text>
+        </inputEntry>
+        <inputEntry id="rule_26_region">
+          <text>"Americas"</text>
+        </inputEntry>
+        <inputEntry id="rule_26_channel">
+          <text>"Direct"</text>
+        </inputEntry>
+        <inputEntry id="rule_26_tier">
+          <text>"Professional"</text>
+        </inputEntry>
+        <inputEntry id="rule_26_amount">
+          <text>[100..250)</text>
+        </inputEntry>
+        <inputEntry id="rule_26_risk">
+          <text>[60..80]</text>
+        </inputEntry>
+        <inputEntry id="rule_26_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_26_loyalty">
+          <text>&gt;= 2</text>
+        </inputEntry>
+        <inputEntry id="rule_26_stock">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_26_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_26_payment">
+          <text>"Wallet"</text>
+        </inputEntry>
+        <inputEntry id="rule_26_shipping">
+          <text>"Standard"</text>
+        </inputEntry>
+        <outputEntry id="rule_26_discount">
+          <text>6</text>
+        </outputEntry>
+        <outputEntry id="rule_26_fulfillment">
+          <text>"Manual review"</text>
+        </outputEntry>
+        <outputEntry id="rule_26_days">
+          <text>4</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_27">
+        <inputEntry id="rule_27_customer">
+          <text>"Retail"</text>
+        </inputEntry>
+        <inputEntry id="rule_27_region">
+          <text>"EMEA"</text>
+        </inputEntry>
+        <inputEntry id="rule_27_channel">
+          <text>"Online"</text>
+        </inputEntry>
+        <inputEntry id="rule_27_tier">
+          <text>"Premium"</text>
+        </inputEntry>
+        <inputEntry id="rule_27_amount">
+          <text>[250..500)</text>
+        </inputEntry>
+        <inputEntry id="rule_27_risk">
+          <text>&gt; 80</text>
+        </inputEntry>
+        <inputEntry id="rule_27_credit">
+          <text>"Fraud alert"</text>
+        </inputEntry>
+        <inputEntry id="rule_27_loyalty">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_27_stock">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_27_campaign">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_27_payment">
+          <text>"Card"</text>
+        </inputEntry>
+        <inputEntry id="rule_27_shipping">
+          <text>"Standard"</text>
+        </inputEntry>
+        <outputEntry id="rule_27_discount">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="rule_27_fulfillment">
+          <text>"Declined"</text>
+        </outputEntry>
+        <outputEntry id="rule_27_days">
+          <text>0</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_28">
+        <inputEntry id="rule_28_customer">
+          <text>"SMB"</text>
+        </inputEntry>
+        <inputEntry id="rule_28_region">
+          <text>"APAC"</text>
+        </inputEntry>
+        <inputEntry id="rule_28_channel">
+          <text>"Store"</text>
+        </inputEntry>
+        <inputEntry id="rule_28_tier">
+          <text>"Standard"</text>
+        </inputEntry>
+        <inputEntry id="rule_28_amount">
+          <text>&lt; 50</text>
+        </inputEntry>
+        <inputEntry id="rule_28_risk">
+          <text>&gt; 75</text>
+        </inputEntry>
+        <inputEntry id="rule_28_credit">
+          <text>"Delinquent"</text>
+        </inputEntry>
+        <inputEntry id="rule_28_loyalty">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_28_stock">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_28_campaign">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_28_payment">
+          <text>"Card"</text>
+        </inputEntry>
+        <inputEntry id="rule_28_shipping">
+          <text>"Economy"</text>
+        </inputEntry>
+        <outputEntry id="rule_28_discount">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="rule_28_fulfillment">
+          <text>"Declined"</text>
+        </outputEntry>
+        <outputEntry id="rule_28_days">
+          <text>0</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_29">
+        <inputEntry id="rule_29_customer">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_29_region">
+          <text>"EMEA"</text>
+        </inputEntry>
+        <inputEntry id="rule_29_channel">
+          <text>"Online"</text>
+        </inputEntry>
+        <inputEntry id="rule_29_tier">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_29_amount">
+          <text>&gt;= 500</text>
+        </inputEntry>
+        <inputEntry id="rule_29_risk">
+          <text>&lt; 50</text>
+        </inputEntry>
+        <inputEntry id="rule_29_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_29_loyalty">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_29_stock">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_29_campaign">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_29_payment">
+          <text>"Invoice"</text>
+        </inputEntry>
+        <inputEntry id="rule_29_shipping">
+          <text>"Economy"</text>
+        </inputEntry>
+        <outputEntry id="rule_29_discount">
+          <text>5</text>
+        </outputEntry>
+        <outputEntry id="rule_29_fulfillment">
+          <text>"Backorder"</text>
+        </outputEntry>
+        <outputEntry id="rule_29_days">
+          <text>9</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_30">
+        <inputEntry id="rule_30_customer">
+          <text>"Retail"</text>
+        </inputEntry>
+        <inputEntry id="rule_30_region">
+          <text>"Americas"</text>
+        </inputEntry>
+        <inputEntry id="rule_30_channel">
+          <text>"Direct"</text>
+        </inputEntry>
+        <inputEntry id="rule_30_tier">
+          <text>"Basic"</text>
+        </inputEntry>
+        <inputEntry id="rule_30_amount">
+          <text>[50..100)</text>
+        </inputEntry>
+        <inputEntry id="rule_30_risk">
+          <text>&lt; 40</text>
+        </inputEntry>
+        <inputEntry id="rule_30_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_30_loyalty">
+          <text>&gt;= 1</text>
+        </inputEntry>
+        <inputEntry id="rule_30_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_30_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_30_payment">
+          <text>"Wallet"</text>
+        </inputEntry>
+        <inputEntry id="rule_30_shipping">
+          <text>"Economy"</text>
+        </inputEntry>
+        <outputEntry id="rule_30_discount">
+          <text>5</text>
+        </outputEntry>
+        <outputEntry id="rule_30_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_30_days">
+          <text>4</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_31">
+        <inputEntry id="rule_31_customer">
+          <text>"SMB"</text>
+        </inputEntry>
+        <inputEntry id="rule_31_region">
+          <text>"EMEA"</text>
+        </inputEntry>
+        <inputEntry id="rule_31_channel">
+          <text>"Partner"</text>
+        </inputEntry>
+        <inputEntry id="rule_31_tier">
+          <text>"Professional"</text>
+        </inputEntry>
+        <inputEntry id="rule_31_amount">
+          <text>[250..500)</text>
+        </inputEntry>
+        <inputEntry id="rule_31_risk">
+          <text>&lt; 50</text>
+        </inputEntry>
+        <inputEntry id="rule_31_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_31_loyalty">
+          <text>&gt;= 1</text>
+        </inputEntry>
+        <inputEntry id="rule_31_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_31_campaign">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="rule_31_payment">
+          <text>"Invoice"</text>
+        </inputEntry>
+        <inputEntry id="rule_31_shipping">
+          <text>"Urgent"</text>
+        </inputEntry>
+        <outputEntry id="rule_31_discount">
+          <text>8</text>
+        </outputEntry>
+        <outputEntry id="rule_31_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_31_days">
+          <text>2</text>
+        </outputEntry>
+      </rule>
+      <rule id="rule_32">
+        <inputEntry id="rule_32_customer">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_32_region">
+          <text>"Americas"</text>
+        </inputEntry>
+        <inputEntry id="rule_32_channel">
+          <text>"Partner"</text>
+        </inputEntry>
+        <inputEntry id="rule_32_tier">
+          <text>"Enterprise"</text>
+        </inputEntry>
+        <inputEntry id="rule_32_amount">
+          <text>&gt;= 500</text>
+        </inputEntry>
+        <inputEntry id="rule_32_risk">
+          <text>&lt; 30</text>
+        </inputEntry>
+        <inputEntry id="rule_32_credit">
+          <text>"Good"</text>
+        </inputEntry>
+        <inputEntry id="rule_32_loyalty">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="rule_32_stock">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_32_campaign">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="rule_32_payment">
+          <text>"Invoice"</text>
+        </inputEntry>
+        <inputEntry id="rule_32_shipping">
+          <text>"Urgent"</text>
+        </inputEntry>
+        <outputEntry id="rule_32_discount">
+          <text>16</text>
+        </outputEntry>
+        <outputEntry id="rule_32_fulfillment">
+          <text>"Approved"</text>
+        </outputEntry>
+        <outputEntry id="rule_32_days">
+          <text>1</text>
+        </outputEntry>
+      </rule>
     </decisionTable>
   </decision>
-  <dmndi:DMNDI>
-    <dmndi:DMNDiagram id="_1191789C-BD3F-4479-A541-5B8F2F922E2C" name="Default DRD" useAlternativeInputDataShape="false">
-      <di:extension>
-        <kie:ComponentsWidthsExtension>
-          <kie:ComponentWidths />
-        </kie:ComponentsWidthsExtension>
-      </di:extension>
-      <dmndi:DMNShape id="_28C7D3D7-FBC6-4815-9D1D-E179491A7A92" dmnElementRef="decision_complex_order">
-        <dc:Bounds x="112" y="112" width="160" height="80" />
-      </dmndi:DMNShape>
-    </dmndi:DMNDiagram>
-  </dmndi:DMNDI>
 </definitions>

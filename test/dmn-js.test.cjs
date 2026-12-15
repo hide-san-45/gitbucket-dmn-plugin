@@ -52,8 +52,17 @@ test("the complex decision sample renders all input and output columns and rules
   ]) {
     assert.ok(rendered.includes(label), `the rendered table should contain ${label}`);
   }
-  assert.equal(document.querySelectorAll(".cell.input-cell").length, 192, "all 12 input cells should render for 16 rules");
-  assert.equal(document.querySelectorAll(".cell.output-cell").length, 48, "all 3 output cells should render for 16 rules");
+  for (const choice of [
+    "Retail", "SMB", "Enterprise", "APAC", "EMEA", "Americas",
+    "Mobile", "Online", "Store", "Partner", "Direct",
+    "Basic", "Standard", "Professional", "Premium",
+    "Good", "Delinquent", "Fraud alert", "Card", "Invoice", "Wallet",
+    "Economy", "Express", "Urgent"
+  ]) {
+    assert.ok(rendered.includes(choice), `the rendered table should contain the ${choice} option`);
+  }
+  assert.equal(document.querySelectorAll(".cell.input-cell").length, 384, "all 12 input cells should render for 32 rules");
+  assert.equal(document.querySelectorAll(".cell.output-cell").length, 96, "all 3 output cells should render for 32 rules");
   dom.window.close();
 });
 
