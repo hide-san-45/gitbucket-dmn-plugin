@@ -1,0 +1,14 @@
+{
+  "name": "gitbucket-dmn-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "dmn-js": "18.1.0"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

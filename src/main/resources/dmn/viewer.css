@@ -1,0 +1,22 @@
+.gitbucket-dmn {
+  margin: 16px 0;
+}
+
+.gitbucket-dmn-navigation {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.gitbucket-dmn-navigation[hidden] {
+  display: none;
+}
+
+.gitbucket-dmn-canvas {
+  height: 600px;
+  border: 1px solid #ddd;
+  position: relative;
+}
+
+.gitbucket-dmn-status:empty {
+  display: none;
+}
