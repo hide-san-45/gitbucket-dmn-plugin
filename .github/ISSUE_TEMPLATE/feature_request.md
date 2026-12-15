@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a feature or improvement for the GitBucket BPMN plugin
+about: Suggest a feature or improvement for the GitBucket DMN plugin
 labels: enhancement
 ---
 ### Description
